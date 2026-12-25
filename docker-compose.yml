@@ -1,0 +1,20 @@
+# Optional remote-friendly layout. Local GPU still uses native Windows setup by default.
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    profiles: ["redis"]
+
+  api:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - WORKER_MODE=local
+      - DATABASE_URL=sqlite:///./storage/dubbing.db
+    volumes:
+      - ./storage:/app/storage
+      - ./models:/app/models
+    profiles: ["docker"]

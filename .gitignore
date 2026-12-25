@@ -1,0 +1,77 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+frontend/.env.local
+*.pem
+frontend/design/stitch/
+
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Storage & media
+storage/jobs/*
+storage/uploads/*
+!storage/jobs/.gitkeep
+!storage/uploads/.gitkeep
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.webm
+!frontend/public/**
+
+# Model checkpoints (large)
+models/checkpoints/
+models/whisper/
+models/nllb/
+models/xtts/
+models/musetalk/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+!models/registry.json
+
+# Logs & caches
+*.log
+logs/
+.cache/
+huggingface/
+torch_cache/
+.next/
+out/
+*.tsbuildinfo
+coverage/
+htmlcov/
+.coverage
+
+# OS / tools
+.tools/
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker
+docker-data/

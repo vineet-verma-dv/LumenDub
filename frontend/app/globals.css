@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --fg: #f5f2eb;
+  --muted: #b7b0a1;
+  --line: rgba(245, 242, 235, 0.1);
+  --panel: rgba(22, 22, 22, 0.92);
+  --accent: #c4a574;
+  --focus: rgba(196, 165, 116, 0.5);
+  --pearl: #f5f2eb;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f2eb;
+  --fg: #0a0a0a;
+  --muted: #4a453c;
+  --line: rgba(10, 10, 10, 0.1);
+  --panel: rgba(255, 255, 255, 0.88);
+  --accent: #9a7b4f;
+  --focus: rgba(154, 123, 79, 0.4);
+  --pearl: #0a0a0a;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+  background-image: theme("backgroundImage.mesh");
+  background-attachment: fixed;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme="light"] body {
+  background-image: theme("backgroundImage.mesh-light");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(196, 165, 116, 0.35);
+  color: #0a0a0a;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ——— Logo mark motion (Stitch aperture + EQ) ——— */
+.logo-mark--animated .logo-crescent {
+  transform-origin: 60px 60px;
+  animation: aperture-spin 9s linear infinite;
+}
+
+.logo-mark--animated .logo-optical {
+  transform-origin: 60px 60px;
+  animation: aperture-spin 6s linear infinite reverse;
+  stroke-dashoffset: 0;
+}
+
+.logo-mark--animated .logo-bar:nth-child(1) {
+  animation: eq-bar 1.1s ease-in-out infinite;
+  transform-origin: 50px 60px;
+}
+.logo-mark--animated .logo-bar:nth-child(2) {
+  animation: eq-bar 1.25s ease-in-out 0.08s infinite;
+  transform-origin: 56px 60px;
+}
+.logo-mark--animated .logo-bar:nth-child(3) {
+  animation: eq-bar 0.95s ease-in-out 0.12s infinite;
+  transform-origin: 62px 60px;
+}
+.logo-mark--animated .logo-bar:nth-child(4) {
+  animation: eq-bar 1.15s ease-in-out 0.04s infinite;
+  transform-origin: 68px 60px;
+}
+.logo-mark--animated .logo-bar:nth-child(5) {
+  animation: eq-bar 1.05s ease-in-out 0.16s infinite;
+  transform-origin: 74px 60px;
+}
+.logo-mark--animated .logo-bar:nth-child(6) {
+  animation: eq-bar 1.3s ease-in-out 0.1s infinite;
+  transform-origin: 80px 60px;
+}
+
+.logo-mark--animated .logo-core {
+  transform-origin: 34px 60px;
+  animation: core-breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* ——— Brand loader ——— */
+.brand-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-loader__orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.brand-loader__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  border-top-color: rgba(196, 165, 116, 0.85);
+  border-right-color: rgba(245, 242, 235, 0.15);
+  animation: orbit-sweep 2.2s linear infinite;
+}
+
+.brand-loader__halo {
+  position: absolute;
+  inset: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(196, 165, 116, 0.16), transparent 68%);
+  animation: aperture-pulse 2.4s ease-in-out infinite;
+}
+
+.brand-loader__mark {
+  position: relative;
+  z-index: 1;
+  color: var(--pearl);
+  filter: drop-shadow(0 0 18px rgba(196, 165, 116, 0.25));
+}
+
+.brand-loader__label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.brand-loader__screen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+html[data-theme="light"] .brand-loader__screen {
+  background: rgba(245, 242, 235, 0.9);
+}
+
+html[data-theme="light"] .brand-loader__mark {
+  color: #0a0a0a;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-pearl/10 bg-void-panel/90 shadow-panel backdrop-blur-md;
+  }
+  html[data-theme="light"] .panel {
+    @apply border-void/10 bg-white/90 shadow-lift;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-gold font-semibold text-void shadow-glow hover:bg-gold-soft disabled:cursor-not-allowed disabled:bg-pearl/10 disabled:text-pearl-mute disabled:shadow-none disabled:opacity-100;
+  }
+  .btn-ghost {
+    @apply btn border border-pearl/15 bg-pearl/[0.04] text-pearl hover:bg-pearl/[0.08];
+  }
+  html[data-theme="light"] .btn-ghost {
+    @apply border-void/10 bg-void/[0.04] text-void hover:bg-void/[0.08];
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-pearl/10 bg-void-soft/80 px-3 py-2.5 text-sm text-pearl outline-none placeholder:text-pearl-faint focus:ring-2 focus:ring-gold/35;
+  }
+  html[data-theme="light"] .input {
+    @apply border-void/10 bg-white text-void placeholder:text-pearl-faint;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-pearl-mute;
+  }
+  html[data-theme="light"] .label {
+    @apply text-ink-400;
+  }
+
+  /* Theme-aware text — prefer these over hardcoded text-pearl on pages */
+  .fg {
+    color: var(--fg);
+  }
+  .fg-muted {
+    color: var(--muted);
+  }
+
+  .progress-track {
+    @apply h-1.5 w-full overflow-hidden rounded-full bg-pearl/10;
+  }
+  html[data-theme="light"] .progress-track {
+    @apply bg-void/10;
+  }
+  .progress-fill {
+    @apply h-full rounded-full bg-gold transition-[width] duration-500 ease-out;
+  }
+  .progress-indeterminate {
+    @apply h-full w-1/2 origin-left rounded-full bg-gold animate-pulsebar;
+  }
+}
